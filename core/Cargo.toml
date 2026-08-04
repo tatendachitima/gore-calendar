@@ -1,0 +1,31 @@
+[package]
+name = "solstice-core"
+version = "0.1.0"
+edition = "2021"
+description = "Shared Rust core for Solstice: schema, CRUD, provider aggregation, Obsidian sync, MCP server."
+
+[dependencies]
+rusqlite = { version = "0.31", features = ["bundled"] }
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ulid = "1"
+regex = "1"
+thiserror = "1"
+async-trait = "0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync"] }
+
+# Phase 1 (Obsidian file watcher) and Phase 2 (MCP server) dependencies.
+# Left in Cargo.toml now so the module layout is visible, even though those
+# phases haven't been built/tested yet per the roadmap.
+notify-debouncer-full = "0.3"
+rmcp = { version = "0.1", features = ["server"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+# Not verified with `cargo build` in this environment (no Rust toolchain was
+# available in the sandbox this was written in). Run `cargo build` and
+# `cargo test` locally before trusting this compiles as-is -- crate versions
+# above are best-effort and may need bumping to whatever's current on
+# crates.io, especially `rmcp` which is a young, fast-moving crate.

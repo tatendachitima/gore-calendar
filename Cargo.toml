@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["core"]
+
+# NOTE: Only `core` is scaffolded for now, on purpose. The rescoped roadmap in
+# "DESIGN AND IMPLEMENTATION PLAN.md" (Phase 0-2) has the Rust core + Obsidian
+# sync + MCP server come first, proven and tested, before any UI crate exists.
+# Add a `desktop` (Tauri) member once Phase 7 starts, and a `mobile-bindings`
+# member once Phase 8 (uniffi-rs) starts.
